@@ -28,7 +28,7 @@ See Installing MHA Manager. MHA Manage depends on MHA Node package so you need t
 ### Creating a config file
 
 Next step is creating a configuration file on MHA Manager. Parameters include hostname of each MySQL server, MySQL username and password, MySQL replication username and password, working directory name, etc. The whole parameters are described at Parameters page.
-
+````
   manager_host$ cat /etc/app1.cnf
   
   [server default]
@@ -49,7 +49,7 @@ Next step is creating a configuration file on MHA Manager. Parameters include ho
   
   [server3]
   hostname=host3
-
+````
 Note that you do not specify that host1 is a current master. MHA automatically detects current master internally.
 
 ### Checking SSH connections
