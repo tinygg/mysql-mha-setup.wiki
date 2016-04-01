@@ -1,9 +1,9 @@
 - [[Overview|Overview#Overview]]
-- [[Difficulties of Master Failover|Overview#Difficulties of Master Failover]]
-- [[Existing solutions and issues|Overview#Existing solutions and issues]]
-- [[Architecture of MHA|Overview#Architecture of MHA]]
-- [[Advantages of MHA|Overview#Advantages of MHA]]
-- [[Use Cases|Overview#Use Cases]]
+- [[Difficulties of Master Failover|Overview#difficulties-of-master-failover]]
+- [[Existing solutions and issues|Overview#Existing-solutions-and-issues]]
+- [[Architecture of MHA|Overview#Architecture-of-MHA]]
+- [[Advantages of MHA|Overview#Advantages-of-MHA]]
+- [[Use Cases|Overview#Use-Cases]]
 
 # Overview
 MHA performs automating master failover and slave promotion with minimal downtime, usually within 10-30 seconds. MHA prevents replication consistency problems and saves on expenses of having to acquire additional servers. All this with zero performance degradation, no complexity (easy-to-install) and requiring no change to existing deployments.
@@ -32,3 +32,7 @@ MHA provides graceful master switching within 0.5-2 seconds of writer blockage. 
 
 # Difficulties of Master Failover
 Master Failover is not as trivial as it might seem. Take the most typical MYSQL deployment case of a single master with multiple slaves. If the master crashes, you need to pick one of the latest slaves, promote it to the new master, and let other slaves start replication from the new master. This is actually not trivial. Even when the most current slave can be identified, it is likely that the other slaves have not yet received all their binary log events. Those slaves will lose transactions if connected to the new master upon commencement of replication. This will cause consistency problems. To avoid those consistency problems, the lost binlog events (which haven't yet reached all the slaves) need to be identified and applied to each slave in turn prior to initiating replication on the new (promoted) master. This operation can be very complex and difficult to perform manually. This is illustrated in my presentation at the MySQL Conference and Expo 2011 slides (especially in p.10 as below).
+
+# Existing solutions and issues
+See Other_HA_Solutions page for details.
+
