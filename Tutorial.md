@@ -82,41 +82,54 @@ If masterha_check_ssh stops with errors or authentication requests, SSH configur
 
 ### Checking Replication Configuration
 To make MHA work, all MySQL master and slaves defined in the config file must work correctly. MHA Manager provides a command masterha_check_repl to quickly check replication health.
+````
   manager_host$ masterha_check_repl --conf=/etc/app1.cnf
   ...
   MySQL Replication Health is OK.
+````
 If you get any error here, check logs and fix issues. Current master must not be a slave, and all other slaves must replicate from the master. TypicalErrors page may help to fix setup errors.
 
 ### Starting Manager
 You configured MySQL replication, installed both MHA Node and MHA Manager, and configured SSH public key authentication. Next step is starting MHA Manager. MHA Manager can be started by masterha_manager command.
+````
   manager_host$ masterha_manager --conf=/etc/app1.cnf
   ....
   Sat May 14 15:58:29 2011 - [info] Connecting to the master host1(192.168.0.1:3306) and sleeping until it doesn't respond..
-
+````
 If all configurations are valid, masterha_manager checks MySQL master availability until the master dies. If masterha_manager stops with errors before monitoring the master, check error logs and fix configurations. All logs are printed to standard error(STDERR) by default, but this can be changed in "manager_log" configuration parameter. Typical errors are that MySQL replication configuration is not valid, ssh_user does not have sufficient privileges (minimum requirements are read privileges for relay logs and write privileges on remote_workdir). By default, masterha_manager runs in foreground. If you send SIGINT(sending Ctrl+C) to masterha_manager, masterha_manager stops from monitoring and exits.
 
 ### Checking manager status
 After MHA Manager monitors MySQL master, it doesn't print anything until master becomes unreachable or terminating manager itself. You may want to check whether MHA Manager really works fine or not. masterha_check_status command is useful to check current MHA Manager status. The below is an example.
+````
   manager_host$ masterha_check_status --conf=/etc/app1.cnf
   app1 (pid:5057) is running(0:PING_OK), master:host1
+````
 "app1" is an application name that MHA internally handles, which is a prefix name of the configuration file.
 If manager stops or configuration file is invalid, the following error will be returned.
+````
   manager_host$ masterha_check_status --conf=/etc/app1.cnf
   app1 is stopped(1:NOT_RUNNING).
+````
 
 ### Stopping manager
 You can stop MHA Manager by masterha_stop command.
+````
   manager_host$ masterha_stop --conf=/etc/app1.cnf
   Stopped app1 successfully.
+````
 If it doesn't stop (i.e. hangs), add "--abort" argument.
 Let's start masterha_manager again once you understand how to stop it.
 
 ### Testing master failover
 Now MHA Manager monitors MySQL master server availability. Next, let's test that master failover works correctly. To simulate this, you can simply kill mysqld on the master.
+````
   host1$  killall -9 mysqld mysqld_safe
+````
 On some distributions like Ubuntu, mysqld will be automatically restarted by angel process. If mysqld restarts very quickly (a few seconds), pings from MHA will succeed again before MHA starts failover. In such cases, failover does not start. If restarting mysqld takes long time (i.e. taking 2 minutes for InnoDB crash recovery), failover will start.
 If you have difficulties for testing killing mysqld or if you want to test Linux kernel side problem, invoking kernel panic is easy.
+````
   host1#  echo c > /proc/sysrq-trigger
+````
 Check logs on MHA manager, and verify that host2 becomes new mater, and host3 replicates from host2.
 When failover completes (or ends with errors), MHA Manager process stops. This is an expected behavior. If you want to run MHA Manager permanently, please read "Running MHA Manager in background" section.
 
@@ -142,6 +155,7 @@ See report_script parameter and a sample script (MHA Manager dir)/samples/script
 Failover error and manual failover tests
 
 You may want to test failure scenario. See the below example.
+````
   terminal1# masterha_manager --conf=/etc/app1.cnf
   terminal2# mysql -hhost2 db1 -e "insert into t1 values (100, 100, 100)"
   terminal2# mysql -hhost1 db1 -e "insert into t1 values (100, 100, 100)"
@@ -156,3 +170,4 @@ You may want to test failure scenario. See the below example.
   # remove error file
   # rm -f /var/log/masterha/mha_test50/mha_test50.failover.error
   # masterha_master_switch  --master_state=dead --conf=/path/to/conf --dead_master_host=host1
+````
