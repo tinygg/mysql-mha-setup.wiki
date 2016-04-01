@@ -1,4 +1,4 @@
-- [[Overview|#Overview]]
+- [[Overview|Overview#Overview]]
 - [Difficulties of Master Failover](./Overview#Difficulties of Master Failover)
 - [Existing solutions and issues](.)
 - [Architecture of MHA](.)
