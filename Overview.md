@@ -1,9 +1,9 @@
 - [[Overview|Overview#Overview]]
-- [Difficulties of Master Failover](./Overview#Difficulties of Master Failover)
-- [Existing solutions and issues](.)
-- [Architecture of MHA](.)
-- [Advantages of MHA](.)
-- [Use Cases](.)
+- [[Difficulties of Master Failover|Overview#Difficulties of Master Failover]]
+- [[Existing solutions and issues|Overview#Existing solutions and issues]]
+- [[Architecture of MHA|Overview#Architecture of MHA]]
+- [[Advantages of MHA|Overview#Advantages of MHA]]
+- [[Use Cases|Overview#Use Cases]]
 
 # Overview
 MHA performs automating master failover and slave promotion with minimal downtime, usually within 10-30 seconds. MHA prevents replication consistency problems and saves on expenses of having to acquire additional servers. All this with zero performance degradation, no complexity (easy-to-install) and requiring no change to existing deployments.
