@@ -1,6 +1,6 @@
 - [[Overview|Overview#Overview]]
 - [[Difficulties of Master Failover|Overview#difficulties-of-master-failover]]
-- [[Existing solutions and issues|Overview#Existing-solutions-and-issues]]
+- [[Existing solutions and issues|Overview#existing-solutions-and-issues]]
 - [[Architecture of MHA|Overview#Architecture-of-MHA]]
 - [[Advantages of MHA|Overview#Advantages-of-MHA]]
 - [[Use Cases|Overview#Use-Cases]]
