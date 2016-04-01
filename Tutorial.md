@@ -56,6 +56,7 @@ Note that you do not specify that host1 is a current master. MHA automatically d
 
 MHA Manager internally invokes programs included in the MHA Node package via SSH. MHA Node programs also send differential relay log files to other non-latest slaves via SSH (scp). To make these procedures non-interactive, it is necessary to setup SSH public key authentication. MHA Manager provides a simple check program "masterha_check_ssh" to verify non-interactive SSH connections can be established each other.
 
+````
   # masterha_check_ssh --conf=/etc/app1.cnf
   
   Sat May 14 14:42:19 2011 - [warn] Global configuration file /etc/masterha_default.cnf not found. Skipping.
@@ -75,6 +76,8 @@ MHA Manager internally invokes programs included in the MHA Node package via SSH
   Sat May 14 14:42:22 2011 - [debug]  Connecting via SSH from root@host3(192.168.0.3) to root@host2(192.168.0.2)..
   Sat May 14 14:42:22 2011 - [debug]   ok.
   Sat May 14 14:42:22 2011 - [info] All SSH connection tests passed successfully.
+````
+
 If masterha_check_ssh stops with errors or authentication requests, SSH configuration is not valid for MHA to work. You need to fix it and try again. Most possible cause is SSH public key authentication is not set properly.
 
 ### Checking Replication Configuration
